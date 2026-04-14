@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Radar — Hotelchamp</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:       #0D1B2E;
+  --navy-mid:   #162540;
+  --navy-light: #1E3255;
+  --teal:       #2DD4A7;
+  --teal-dark:  #0FAD72;
+  --teal-dim:   rgba(45,212,167,0.12);
+  --teal-border:rgba(45,212,167,0.25);
+  --warm-bg:    #EAE8E1;
+  --warm-card:  #F2F0EA;
+  --warm-border:#D8D5CC;
+  --text-1:     #0D1B2E;
+  --text-2:     #4A5568;
+  --text-3:     #94A3B8;
+  --amber:      #F59E0B;
+  --amber-bg:   #FFFBEB;
+  --amber-bdr:  #FDE68A;
+  --red:        #EF4444;
+  --red-bg:     #FEF2F2;
+  --red-bdr:    #FECACA;
+  --blue:       #3B82F6;
+  --blue-bg:    #EFF6FF;
+  --blue-bdr:   #BFDBFE;
+  --r-sm:  6px;
+  --r-md:  10px;
+  --r-lg:  14px;
+  --r-xl:  20px;
+  --s-sm:  0 1px 3px rgba(0,0,0,0.08);
+  --s-md:  0 4px 16px rgba(0,0,0,0.1);
+  --s-lg:  0 20px 60px rgba(0,0,0,0.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Figtree', -apple-system, sans-serif;
+  background: var(--warm-bg);
+  color: var(--text-1);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ══ TOPBAR ══════════════════════════════════════════════ */
+.topbar {
+  background: var(--navy);
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.logo-area { display: flex; align-items: center; gap: 0; }
+
+/* Real Hotelchamp logo SVG - H mark + wordmark */
+.hc-logo-svg {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.hc-h-mark {
+  width: 32px;
+  height: 32px;
+  background: white;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* The actual Hotelchamp H letterform */
+.hc-h-inner {
+  width: 18px;
+  height: 18px;
+  position: relative;
+}
+
+.hc-wordmark {
+  font-family: 'Figtree', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: -0.01em;
+}
+
+.divider-line {
+  width: 1px;
+  height: 20px;
+  background: rgba(255,255,255,0.15);
+  margin: 0 16px;
+}
+
+.product-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.45);
+}
+
+.topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--teal);
+}
+.live-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--teal);
+  animation: glow 2s ease-in-out infinite;
+}
+@keyframes glow {
+  0%,100% { box-shadow: 0 0 0 0 rgba(45,212,167,0.4); }
+  50% { box-shadow: 0 0 0 4px rgba(45,212,167,0.1); }
+}
+
+.mrr-chip {
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  font-weight: 400;
+}
+.mrr-chip b { color: rgba(255,255,255,0.6); font-weight: 600; }
+
+/* ── USER AUTH ── */
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 40px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  cursor: pointer;
+  transition: background 0.15s;
+  position: relative;
+}
+.user-chip:hover { background: rgba(255,255,255,0.12); }
+
+.user-avatar {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+  flex-shrink: 0;
+  color: white;
+}
+
+.user-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.75);
+  white-space: nowrap;
+}
+
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: white;
+  border: 1px solid var(--warm-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--s-lg);
+  padding: 6px;
+  min-width: 200px;
+  z-index: 300;
+  display: none;
+}
+.user-dropdown.open { display: block; animation: mIn 0.15s cubic-bezier(0.22,1,0.36,1); }
+
+.udrop-header {
+  padding: 10px 12px 8px;
+  border-bottom: 1px solid var(--warm-border);
+  margin-bottom: 4px;
+}
+.udrop-name  { font-size: 14px; font-weight: 700; color: var(--text-1); }
+.udrop-role  { font-size: 12px; color: var(--text-3); margin-top: 1px; }
+.udrop-email { font-size: 11px; color: var(--text-3); margin-top: 1px; }
+
+.udrop-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background 0.08s;
+}
+.udrop-item:hover { background: var(--warm-card); color: var(--text-1); }
+.udrop-item svg { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.5; }
+.udrop-item.danger { color: var(--red); }
+.udrop-item.danger:hover { background: var(--red-bg); }
+
+/* Login screen */
+.login-screen {
+  position: fixed; inset: 0;
+  background: var(--navy);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-box {
+  background: white;
+  border-radius: var(--r-xl);
+  padding: 36px 40px;
+  width: 380px;
+  max-width: 94vw;
+  box-shadow: var(--s-lg);
+  animation: mIn 0.25s cubic-bezier(0.22,1,0.36,1);
+}
+.login-logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 28px;
+}
+.login-hmark {
+  width: 36px; height: 36px;
+  background: var(--navy);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.login-wordmark { font-size: 18px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
+.login-product  { font-size: 13px; color: var(--text-3); margin-top: 1px; font-weight: 400; }
+.login-title { font-size: 22px; font-weight: 800; color: var(--text-1); letter-spacing: -0.02em; margin-bottom: 6px; }
+.login-sub   { font-size: 14px; color: var(--text-3); margin-bottom: 24px; }
+
+.login-users {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.login-user-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--warm-border);
+  background: var(--warm-card);
+  cursor: pointer;
+  transition: all 0.12s;
+  font-family: 'Figtree', sans-serif;
+  text-align: left;
+}
+.login-user-btn:hover { border-color: var(--teal-dark); background: #F0FDF9; }
+.lub-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+  color: white; flex-shrink: 0;
+}
+.lub-name  { font-size: 14px; font-weight: 600; color: var(--text-1); display: block; }
+.lub-role  { font-size: 12px; color: var(--text-3); display: block; }
+
+.login-divider {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+  font-size: 12px; color: var(--text-3);
+}
+.login-divider::before, .login-divider::after {
+  content: ''; flex: 1; height: 1px; background: var(--warm-border);
+}
+
+.login-note { font-size: 11px; color: var(--text-3); text-align: center; line-height: 1.5; }
+.login-note b { color: var(--text-2); }
+
+/* ══ APP SHELL ═══════════════════════════════════════════ */
+.shell {
+  display: flex;
+  height: calc(100vh - 54px);
+  overflow: hidden;
+}
+
+/* ══ SIDEBAR ═════════════════════════════════════════════ */
+.sidebar {
+  width: 216px;
+  flex-shrink: 0;
+  background: var(--navy);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 18px 0;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+
+.sb-section { padding: 0 14px; margin-bottom: 26px; }
+
+.sb-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.25);
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+
+.sb-stat {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: var(--r-md);
+  padding: 12px 14px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.sb-stat:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.12); }
+.sb-stat.on { background: var(--teal-dim); border-color: var(--teal-border); }
+.sb-stat-n {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: rgba(255,255,255,0.75);
+  line-height: 1;
+  margin-bottom: 3px;
+}
+.sb-stat.on .sb-stat-n { color: var(--teal); }
+.sb-stat-desc { font-size: 12px; color: rgba(255,255,255,0.3); font-weight: 400; }
+
+.sb-nav {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.45);
+  cursor: pointer;
+  transition: all 0.1s;
+  margin-bottom: 1px;
+}
+.sb-nav:hover { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.75); }
+.sb-nav.on { background: var(--teal-dim); color: var(--teal); font-weight: 600; }
+.sb-nav svg { width: 15px; height: 15px; flex-shrink: 0; opacity: 0.7; }
+.sb-nav.on svg { opacity: 1; }
+
+.sb-count {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.4);
+  padding: 1px 8px;
+  border-radius: 20px;
+}
+.sb-nav.on .sb-count { background: var(--teal-dim); color: var(--teal); border: 1px solid var(--teal-border); }
+
+/* ══ MAIN ════════════════════════════════════════════════ */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* ══ TOOLBAR ═════════════════════════════════════════════ */
+.toolbar {
+  background: var(--warm-card);
+  border-bottom: 1px solid var(--warm-border);
+  padding: 11px 20px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.srch-wrap { position: relative; flex: 1; min-width: 180px; }
+.srch-ico { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text-3); pointer-events: none; }
+.srch {
+  width: 100%;
+  background: white;
+  border: 1.5px solid var(--warm-border);
+  border-radius: var(--r-md);
+  padding: 8px 11px 8px 34px;
+  font-family: 'Figtree', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-1);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.srch::placeholder { color: var(--text-3); }
+.srch:focus { border-color: var(--teal-dark); box-shadow: 0 0 0 3px rgba(45,212,167,0.12); }
+
+.tsel {
+  background: white;
+  border: 1.5px solid var(--warm-border);
+  border-radius: var(--r-md);
+  padding: 8px 11px;
+  font-family: 'Figtree', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-2);
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.tsel:focus { border-color: var(--teal-dark); }
+
+.tbtn {
+  padding: 8px 16px;
+  border-radius: var(--r-md);
+  font-family: 'Figtree', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.12s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.tbtn-primary { background: var(--teal-dark); color: white; border: none; box-shadow: 0 2px 6px rgba(15,173,114,0.3); }
+.tbtn-primary:hover { background: #0B8A5C; box-shadow: 0 3px 10px rgba(15,173,114,0.4); }
+.tbtn-ghost { background: white; border: 1.5px solid var(--warm-border); color: var(--text-2); }
+.tbtn-ghost:hover { border-color: var(--text-3); color: var(--text-1); }
+
+/* ══ TABLE ═══════════════════════════════════════════════ */
+.tbl-wrap { flex: 1; overflow-y: auto; overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; min-width: 880px; }
+
+thead { position: sticky; top: 0; z-index: 10; }
+
+th {
+  background: var(--warm-card);
+  border-bottom: 1.5px solid var(--warm-border);
+  font-family: 'Figtree', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+  padding: 10px 16px;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: color 0.1s;
+}
+th:hover { color: var(--text-2); }
+th.on { color: var(--teal-dark); }
+
+td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--warm-border);
+  vertical-align: middle;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+  background: white;
+}
+
+tbody tr { cursor: pointer; transition: background 0.08s; }
+tbody tr:hover td { background: var(--warm-card); }
+tbody tr.row-lit td { background: rgba(45,212,167,0.05); }
+
+.c-name { font-size: 14px; font-weight: 600; color: var(--text-1); }
+.c-sub  { font-size: 12px; color: var(--text-3); margin-top: 1px; font-weight: 400; }
+
+.dup-tag {
+  display: inline-flex;
+  align-items: center;
+  background: var(--red-bg);
+  color: var(--red);
+  border: 1px solid var(--red-bdr);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 4px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+/* Enrichment quick-launch buttons */
+.enrich-btns { display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap; }
+.enrich-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: 'Figtree', sans-serif;
+  transition: all 0.1s;
+  text-decoration: none;
+  border: 1.5px solid;
+}
+.enrich-apollo { color: #7C3AED; border-color: #DDD6FE; background: #F5F3FF; }
+.enrich-apollo:hover { background: #EDE9FE; }
+.enrich-hunter { color: #0369A1; border-color: #BAE6FD; background: #F0F9FF; }
+.enrich-hunter:hover { background: #E0F2FE; }
+.enrich-li     { color: #0A66C2; border-color: #BFDBFE; background: #EFF6FF; }
+.enrich-li:hover { background: #DBEAFE; }
+
+/* Google star row */
+.g-stars { display: flex; align-items: center; gap: 2px; }
+.g-star { width: 13px; height: 13px; }
+.g-star path { fill: #F59E0B; }
+.g-star.empty path { fill: #E2E8F0; }
+.g-star-num { font-size: 13px; font-weight: 600; color: var(--text-2); margin-left: 5px; }
+
+/* ICP bar */
+.icp-wrap { display: flex; align-items: center; gap: 8px; min-width: 88px; }
+.icp-track { flex: 1; height: 4px; border-radius: 2px; background: var(--warm-border); overflow: hidden; }
+.icp-bar { height: 100%; border-radius: 2px; }
+.icp-val { font-size: 13px; font-weight: 700; min-width: 24px; text-align: right; font-variant-numeric: tabular-nums; }
+
+.mrr-val { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Status badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.badge::before { content:''; width:5px; height:5px; border-radius:50%; flex-shrink:0; }
+.b-new         { background:#F0FDF9; color:#065F46; border:1px solid #A7F3D0; }
+.b-new::before { background:var(--teal-dark); }
+.b-reviewed         { background:var(--amber-bg); color:#92400E; border:1px solid var(--amber-bdr); }
+.b-reviewed::before { background:var(--amber); }
+.b-contacted         { background:var(--blue-bg); color:#1E40AF; border:1px solid var(--blue-bdr); }
+.b-contacted::before { background:var(--blue); }
+.b-qualified         { background:var(--teal-dim); color:#065F46; border:1px solid var(--teal-border); }
+.b-qualified::before { background:var(--teal); }
+.b-disqualified         { background:#F8FAFC; color:var(--text-3); border:1px solid var(--warm-border); }
+.b-disqualified::before { background:var(--text-3); }
+
+/* Row actions */
+.r-acts { display:flex; gap:5px; opacity:0; transition:opacity 0.12s; }
+tbody tr:hover .r-acts,
+tbody tr.row-lit .r-acts { opacity:1; }
+
+.r-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1.5px solid var(--warm-border);
+  background: white;
+  color: var(--text-2);
+  font-family: 'Figtree', sans-serif;
+  transition: all 0.1s;
+  white-space: nowrap;
+}
+.r-btn:hover { border-color: var(--text-3); color: var(--text-1); }
+.r-btn.teal { color: var(--teal-dark); border-color: rgba(45,212,167,0.4); background: #F0FDF9; }
+.r-btn.teal:hover { background: #DCFCE7; }
+.r-btn.red  { color: var(--red); border-color: var(--red-bdr); background: var(--red-bg); }
+.r-btn.red:hover { background: #FEE2E2; }
+
+.tbl-foot {
+  background: var(--warm-card);
+  border-top: 1px solid var(--warm-border);
+  padding: 9px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-3);
+  font-weight: 400;
+  flex-shrink: 0;
+}
+
+/* ══ PANEL ═══════════════════════════════════════════════ */
+.overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(13,27,46,0.45);
+  z-index: 200;
+  backdrop-filter: blur(1px);
+}
+.overlay.open { display: block; }
+
+.panel {
+  position: fixed;
+  top: 54px; right: 0; bottom: 0;
+  width: 420px;
+  background: white;
+  border-left: 1px solid var(--warm-border);
+  box-shadow: var(--s-lg);
+  display: flex;
+  flex-direction: column;
+  z-index: 201;
+  transform: translateX(100%);
+  transition: transform 0.25s cubic-bezier(0.22,1,0.36,1);
+}
+.panel.open { transform: translateX(0); }
+
+.pan-top {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--warm-border);
+  flex-shrink: 0;
+  position: relative;
+  background: var(--navy);
+}
+.pan-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  padding-right: 32px;
+}
+.pan-sub { font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 5px; font-weight: 400; }
+.pan-close {
+  position: absolute; top: 16px; right: 16px;
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.5);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  transition: all 0.1s;
+}
+.pan-close:hover { background: rgba(255,255,255,0.18); color: white; }
+
+.pan-body { flex:1; overflow-y: auto; padding: 18px 20px; background: white; }
+
+.sec-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--text-3);
+  margin: 20px 0 9px;
+}
+.sec-lbl:first-child { margin-top: 0; }
+
+/* MRR card */
+.mrr-card {
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+  border: 1.5px solid;
+  margin-bottom: 2px;
+}
+.mrr-card.ok  { background: #F0FDF9; border-color: #A7F3D0; }
+.mrr-card.low { background: var(--amber-bg); border-color: var(--amber-bdr); }
+.mrr-card-row { display: flex; justify-content: space-between; align-items: baseline; }
+.mrr-card-lbl { font-size: 12px; color: var(--text-2); font-weight: 500; }
+.mrr-card-num { font-size: 30px; font-weight: 800; letter-spacing: -0.04em; }
+.mrr-card.ok  .mrr-card-num { color: var(--teal-dark); }
+.mrr-card.low .mrr-card-num { color: var(--amber); }
+.mrr-card-note { font-size: 12px; color: var(--text-3); margin-top: 5px; font-weight: 400; }
+
+/* Score card */
+.score-card {
+  background: var(--warm-card);
+  border: 1.5px solid var(--warm-border);
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+}
+.score-hdr { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 13px; border-bottom: 1px solid var(--warm-border); }
+.score-hdr-lbl { font-size: 13px; color: var(--text-2); font-weight: 500; }
+.score-hdr-num { font-size: 28px; font-weight: 800; letter-spacing: -0.04em; }
+
+.score-row { margin-bottom: 11px; }
+.score-row:last-child { margin-bottom: 0; }
+.score-top { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.score-fname { font-size: 13px; color: var(--text-2); font-weight: 400; }
+.score-fpts { font-size: 13px; font-weight: 700; }
+.score-track { height: 4px; border-radius: 2px; background: var(--warm-border); overflow: hidden; margin-bottom: 3px; }
+.score-fill  { height: 100%; border-radius: 2px; }
+.score-note  { font-size: 11px; color: var(--text-3); font-weight: 400; }
+
+/* Detail table */
+.d-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--warm-border);
+  font-size: 14px;
+}
+.d-row:last-child { border-bottom: none; }
+.d-k { color: var(--text-3); font-size: 13px; font-weight: 400; }
+.d-v { color: var(--text-1); font-weight: 600; text-align: right; max-width: 60%; overflow: hidden; text-overflow: ellipsis; }
+.d-v.teal { color: var(--teal-dark); }
+.d-v.amber { color: var(--amber); }
+.d-v.blue  { color: var(--blue); }
+
+/* SFDC card */
+.sfdc-card {
+  background: var(--warm-card);
+  border: 1.5px solid var(--warm-border);
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+}
+.sfdc-card h4 { font-size: 14px; font-weight: 700; color: var(--text-1); margin-bottom: 5px; }
+.sfdc-card p  { font-size: 13px; color: var(--text-2); line-height: 1.55; margin-bottom: 11px; font-weight: 400; }
+.sfdc-url     { font-size: 10px; color: var(--text-3); font-family: monospace; background: white; border: 1px solid var(--warm-border); border-radius: 6px; padding: 7px 9px; word-break: break-all; line-height: 1.5; display: block; margin-bottom: 11px; }
+
+/* Dup warning */
+.dup-warn { background: var(--red-bg); border: 1.5px solid var(--red-bdr); border-radius: var(--r-md); padding: 12px 14px; margin-bottom: 14px; display: flex; gap: 10px; }
+.dup-warn-body { font-size: 13px; color: #7F1D1D; line-height: 1.5; }
+.dup-warn-body b { display: block; font-weight: 700; margin-bottom: 2px; }
+
+/* Status chips */
+.status-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.schip {
+  padding: 5px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1.5px solid var(--warm-border);
+  background: white;
+  color: var(--text-2);
+  font-family: 'Figtree', sans-serif;
+  transition: all 0.12s;
+}
+.schip:hover { border-color: var(--teal-dark); color: var(--teal-dark); }
+.schip.active { background: var(--navy); border-color: var(--navy); color: white; }
+
+/* BDR textarea */
+.bdr-ta {
+  width: 100%;
+  background: var(--warm-card);
+  border: 1.5px solid var(--warm-border);
+  border-radius: var(--r-md);
+  padding: 10px 13px;
+  font-family: 'Figtree', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-1);
+  outline: none;
+  resize: vertical;
+  min-height: 72px;
+  line-height: 1.5;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.bdr-ta:focus { border-color: var(--teal-dark); box-shadow: 0 0 0 3px rgba(45,212,167,0.12); background: white; }
+.bdr-ta::placeholder { color: var(--text-3); }
+
+/* Panel footer */
+.pan-foot {
+  border-top: 1px solid var(--warm-border);
+  padding: 13px 20px;
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+  background: var(--warm-card);
+}
+.pan-foot .pfbtn { flex: 1; justify-content: center; font-size: 13px; padding: 9px 12px; }
+.pfbtn-navy  { background: var(--navy); color: white; border: none; font-family:'Figtree',sans-serif; font-weight:700; border-radius:var(--r-md); cursor:pointer; transition:background 0.12s; }
+.pfbtn-navy:hover { background: var(--navy-mid); }
+.pfbtn-amber { background: var(--amber-bg); color: #92400E; border: 1.5px solid var(--amber-bdr); font-family:'Figtree',sans-serif; font-weight:700; border-radius:var(--r-md); cursor:pointer; transition:all 0.12s; }
+.pfbtn-amber:hover { background: #FDE68A; }
+.pfbtn-red   { background: white; color: var(--red); border: 1.5px solid var(--red-bdr); font-family:'Figtree',sans-serif; font-weight:700; border-radius:var(--r-md); cursor:pointer; transition:all 0.12s; }
+.pfbtn-red:hover { background: var(--red-bg); }
+
+/* ══ ADD MODAL ═══════════════════════════════════════════ */
+.mbg {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(13,27,46,0.5);
+  z-index: 400;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(2px);
+}
+.mbg.open { display: flex; }
+
+.modal {
+  background: white;
+  border-radius: var(--r-xl);
+  box-shadow: var(--s-lg);
+  width: 500px;
+  max-width: 96vw;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: mIn 0.22s cubic-bezier(0.22,1,0.36,1);
+}
+@keyframes mIn { from{opacity:0;transform:scale(0.95) translateY(12px)} to{opacity:1;transform:none} }
+
+.modal-hdr {
+  background: var(--navy);
+  padding: 20px 22px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.modal-title { font-size: 20px; font-weight: 800; color: white; letter-spacing: -0.02em; }
+.modal-sub   { font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 3px; font-weight: 400; }
+.modal-x {
+  width: 28px; height: 28px;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 7px; cursor: pointer; color: rgba(255,255,255,0.5);
+  display: flex; align-items: center; justify-content: center; font-size: 13px;
+  transition: all 0.1s; flex-shrink: 0;
+}
+.modal-x:hover { background: rgba(255,255,255,0.2); color: white; }
+
+.modal-body { padding: 20px 22px; overflow-y: auto; }
+
+.f-row   { margin-bottom: 14px; }
+.f-grid  { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.f-lbl   { font-size: 13px; font-weight: 600; color: var(--text-2); margin-bottom: 5px; display: block; }
+.f-inp, .f-sel {
+  width: 100%;
+  background: var(--warm-card);
+  border: 1.5px solid var(--warm-border);
+  border-radius: var(--r-md);
+  padding: 9px 12px;
+  font-family: 'Figtree', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-1);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.f-inp:focus, .f-sel:focus { border-color: var(--teal-dark); box-shadow: 0 0 0 3px rgba(45,212,167,0.12); background: white; }
+.f-inp::placeholder { color: var(--text-3); }
+
+.modal-foot {
+  border-top: 1px solid var(--warm-border);
+  padding: 14px 22px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  background: var(--warm-card);
+}
+
+/* Context menu */
+.ctx-menu {
+  position: fixed;
+  background: white;
+  border: 1.5px solid var(--warm-border);
+  border-radius: var(--r-md);
+  box-shadow: var(--s-md);
+  z-index: 500;
+  padding: 4px;
+  min-width: 150px;
+}
+.ctx-item {
+  padding: 8px 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-1);
+  transition: background 0.08s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ctx-item:hover { background: var(--warm-card); }
+.ctx-item.active { font-weight: 700; color: var(--teal-dark); }
+.ctx-item.active::before { content:'✓'; font-size: 12px; }
+.ctx-item:not(.active)::before { content:''; width: 12px; display: inline-block; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(14px);
+  background: var(--navy);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  transition: all 0.2s cubic-bezier(0.22,1,0.36,1);
+  z-index: 999;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: var(--s-md);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Optgroup styling */
+optgroup { font-size: 11px; font-weight: 700; color: var(--text-3); }
+option   { font-size: 14px; font-weight: 400; color: var(--text-1); }
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-thumb { background: var(--warm-border); border-radius: 10px; }
+
+/* Enrichment status indicators */
+.enrich-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.es-found   { background: #F0FDF9; color: #065F46; border: 1px solid #A7F3D0; }
+.es-loading { background: #F0F9FF; color: #0369A1; border: 1px solid #BAE6FD; }
+.es-missing { background: #F8FAFC; color: var(--text-3); border: 1px solid var(--warm-border); }
+.es-error   { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-bdr); }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin {
+  width: 14px; height: 14px;
+  border: 2px solid var(--warm-border);
+  border-top-color: var(--teal-dark);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ TOPBAR ════════════════════════════════════════════ -->
+<div class="topbar">
+  <div class="logo-area">
+    <!-- Hotelchamp logo: white square H mark + wordmark -->
+    <div class="hc-logo-svg">
+      <div class="hc-h-mark">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <rect x="0" y="0" width="5.5" height="18" rx="1" fill="#0D1B2E"/>
+          <rect x="12.5" y="0" width="5.5" height="18" rx="1" fill="#0D1B2E"/>
+          <rect x="0" y="7" width="18" height="4" rx="1" fill="#0D1B2E"/>
+        </svg>
+      </div>
+      <span class="hc-wordmark">hotelchamp</span>
+    </div>
+    <div class="divider-line"></div>
+    <span class="product-label">Hotel Radar</span>
+  </div>
+  <div class="topbar-meta">
+    <span class="mrr-chip">MRR target <b>€1,200</b> / hotel</span>
+    <div class="live-badge"><span class="live-dot"></span>Live</div>
+    <div class="user-chip" onclick="toggleUserMenu()" id="userChip">
+      <div class="user-avatar" id="topbarAvatar" style="background:#0FAD72">MH</div>
+      <span class="user-name" id="topbarName">Matt H.</span>
+      <svg width="10" height="10" viewBox="0 0 16 16" fill="rgba(255,255,255,0.4)"><path d="M4 6l4 4 4-4"/></svg>
+      <div class="user-dropdown" id="userDropdown">
+        <div class="udrop-header">
+          <div class="udrop-name" id="ddName">Matt Hallmann</div>
+          <div class="udrop-role" id="ddRole">VP Growth</div>
+          <div class="udrop-email" id="ddEmail">matt@hotelchamp.com</div>
+        </div>
+        <div class="udrop-item" onclick="showActivityLog()">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 2h12v2H2zm0 4h8v2H2zm0 4h10v2H2z"/></svg>
+          My activity log
+        </div>
+        <div class="udrop-item" onclick="switchUser()">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a3 3 0 1 1 0 6A3 3 0 0 1 8 1zm0 8c-3.3 0-6 1.3-6 3v1h12v-1c0-1.7-2.7-3-6-3z"/></svg>
+          Switch user
+        </div>
+        <div class="udrop-item danger" onclick="signOut()">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M6 2H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3M10 11l3-3-3-3M13 8H6"/></svg>
+          Sign out
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ LOGIN SCREEN ════════════════════════════════════════ -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="login-hmark">
+        <svg width="20" height="20" viewBox="0 0 18 18" fill="none">
+          <rect x="0" y="0" width="5.5" height="18" rx="1" fill="white"/>
+          <rect x="12.5" y="0" width="5.5" height="18" rx="1" fill="white"/>
+          <rect x="0" y="7" width="18" height="4" rx="1" fill="white"/>
+        </svg>
+      </div>
+      <div>
+        <div class="login-wordmark">hotelchamp</div>
+        <div class="login-product">Hotel Radar · Internal tool</div>
+      </div>
+    </div>
+    <div class="login-title">Who are you?</div>
+    <div class="login-sub">Select your profile to continue</div>
+    <div class="login-users" id="loginUsers"></div>
+    <div class="login-divider">or</div>
+    <div class="login-note"><b>Note:</b> Authentication is a demo placeholder. Real login via SSO will be added when the backend is live.</div>
+  </div>
+</div>
+
+<!-- ═══ SHELL ═════════════════════════════════════════════ -->
+<div class="shell">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sb-section">
+      <div class="sb-label">Pipeline</div>
+      <div class="sb-stat on" id="sc-all" onclick="setStatus('')">
+        <div class="sb-stat-n" id="cnt-all">—</div>
+        <div class="sb-stat-desc">Total hotels</div>
+      </div>
+    </div>
+
+    <div class="sb-section" style="margin-top:-10px">
+      <div class="sb-label">By status</div>
+      <div class="sb-nav on" id="sn-all" onclick="setStatus('')">
+        <svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>
+        All
+        <span class="sb-count" id="snc-all">—</span>
+      </div>
+      <div class="sb-nav" id="sn-New" onclick="setStatus('New')">
+        <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="5.5"/></svg>
+        New
+        <span class="sb-count" id="snc-New">—</span>
+      </div>
+      <div class="sb-nav" id="sn-Reviewed" onclick="setStatus('Reviewed')">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zm2.8 4.6-3.2 3.5L5.2 7.7l.9-.8 1.4 1.5L10 6l.8.6z"/></svg>
+        Reviewed
+        <span class="sb-count" id="snc-Reviewed">—</span>
+      </div>
+      <div class="sb-nav" id="sn-Contacted" onclick="setStatus('Contacted')">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M13 3H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h3l2 2.5L10 11h3a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1z"/></svg>
+        Contacted
+        <span class="sb-count" id="snc-Contacted">—</span>
+      </div>
+      <div class="sb-nav" id="sn-Qualified" onclick="setStatus('Qualified')">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5 9.8 6H14l-3.5 2.5 1.3 4.5L8 11l-3.8 2 1.3-4.5L2 6h4.2z"/></svg>
+        In SFDC
+        <span class="sb-count" id="snc-Qualified">—</span>
+      </div>
+      <div class="sb-nav" id="sn-Disqualified" onclick="setStatus('Disqualified')">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zm2.5 7.8-1 1-1.5-1.5-1.5 1.5-1-1L7 8 5.5 6.5l1-1L8 7l1.5-1.5 1 1L9 8z"/></svg>
+        Disqualified
+        <span class="sb-count" id="snc-Disqualified">—</span>
+      </div>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-label">ICP quality</div>
+      <div class="sb-stat" id="sc-strong" onclick="setIcp(80)">
+        <div class="sb-stat-n" id="cnt-strong" style="color:var(--teal)">—</div>
+        <div class="sb-stat-desc">Strong · ≥ 80</div>
+      </div>
+      <div class="sb-stat" id="sc-mod" onclick="setIcp(65)">
+        <div class="sb-stat-n" id="cnt-mod" style="color:var(--amber)">—</div>
+        <div class="sb-stat-desc">Moderate · 65–79</div>
+      </div>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-label">Target regions</div>
+      <div class="sb-nav" id="sn-r-target" onclick="setRegionGroup('target')">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 2a5 5 0 0 1 4.9 4H11a3 3 0 0 0-3-3V2.1zM3.1 7A5 5 0 0 1 8 3.1V4a3 3 0 0 0-3 3H3.1zm0 2H5a3 3 0 0 0 3 3v.9A5 5 0 0 1 3.1 9zM8 12.9V12a3 3 0 0 0 3-3h1.9A5 5 0 0 1 8 12.9z"/></svg>
+        HC focus markets
+        <span class="sb-count" id="snc-r-target">—</span>
+      </div>
+      <div class="sb-nav" id="sn-r-rest" onclick="setRegionGroup('rest')">
+        <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 8h12M8 2c-1.5 2-2.5 4-2.5 6s1 4 2.5 6M8 2c1.5 2 2.5 4 2.5 6S9.5 14 8 14"/></svg>
+        Rest of world
+        <span class="sb-count" id="snc-r-rest">—</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+      <div class="srch-wrap">
+        <svg class="srch-ico" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="7" r="4.5"/><line x1="11" y1="11" x2="14.5" y2="14.5"/></svg>
+        <input class="srch" type="text" placeholder="Search hotel name, city, or contact…" id="srchQ" oninput="render()">
+      </div>
+      <select class="tsel" id="selRegion" onchange="render()">
+        <option value="">All regions</option>
+        <optgroup label="★ HC Target Markets">
+          <option>Western Europe</option>
+          <option>Southern Europe</option>
+          <option>Asia Pacific</option>
+          <option>Middle East</option>
+        </optgroup>
+        <optgroup label="— Rest of World">
+          <option>North America</option>
+          <option>Latin America</option>
+          <option>Africa</option>
+          <option>Eastern Europe</option>
+          <option>Central Asia</option>
+        </optgroup>
+      </select>
+      <select class="tsel" id="selDup" onchange="render()">
+        <option value="">All hotels</option>
+        <option value="clean">No duplicates</option>
+        <option value="dup">Duplicates only</option>
+      </select>
+      <button class="tbtn tbtn-ghost" onclick="exportCSV()">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 10v3H3v-3M8 2v8M5 7l3 3 3-3"/></svg>
+        Export
+      </button>
+      <button class="tbtn tbtn-primary" onclick="openAdd()">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+        Add hotel
+      </button>
+    </div>
+
+    <!-- TABLE -->
+    <div class="tbl-wrap">
+      <table>
+        <colgroup>
+          <col style="width:19%">
+          <col style="width:10%">
+          <col style="width:9%">
+          <col style="width:9%">
+          <col style="width:7%">
+          <col style="width:8%">
+          <col style="width:10%">
+          <col style="width:10%">
+          <col style="width:18%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th onclick="sort('name')"    id="th-name">Hotel name</th>
+            <th onclick="sort('country')" id="th-country">Country</th>
+            <th onclick="sort('region')"  id="th-region">Region</th>
+            <th onclick="sort('stars')"   id="th-stars">Google stars</th>
+            <th onclick="sort('adr')"     id="th-adr">ADR</th>
+            <th onclick="sort('mrrEst')"  id="th-mrrEst">Est. MRR</th>
+            <th onclick="sort('icp')"     id="th-icp">ICP score</th>
+            <th onclick="sort('status')"  id="th-status">Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="tbl-foot">
+        <span id="foot-count">Loading…</span>
+        <span>Google Places · Clay enrichment · Manual entry</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PANEL OVERLAY -->
+<div class="overlay" id="ov" onclick="closePan()"></div>
+
+<!-- DETAIL PANEL -->
+<div class="panel" id="pan">
+  <div class="pan-top">
+    <div class="pan-title" id="panTitle">—</div>
+    <div class="pan-sub"   id="panSub">—</div>
+    <button class="pan-close" onclick="closePan()">✕</button>
+  </div>
+  <div class="pan-body" id="panBody"></div>
+  <div class="pan-foot" id="panFoot"></div>
+</div>
+
+<!-- ADD HOTEL MODAL -->
+<div class="mbg" id="addBg" onclick="maybeCloseAdd(event)">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div>
+        <div class="modal-title">Add hotel manually</div>
+        <div class="modal-sub">ICP score will be calculated automatically</div>
+      </div>
+      <button class="modal-x" onclick="closeAdd()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="f-row">
+        <label class="f-lbl">Hotel name *</label>
+        <input class="f-inp" id="fn" placeholder="e.g. Conservatorium Hotel">
+      </div>
+      <div class="f-grid">
+        <div><label class="f-lbl">City *</label><input class="f-inp" id="fc" placeholder="Amsterdam"></div>
+        <div><label class="f-lbl">Country *</label><input class="f-inp" id="fco" placeholder="Netherlands"></div>
+      </div>
+      <div class="f-grid">
+        <div>
+          <label class="f-lbl">Region</label>
+          <select class="f-sel" id="freg">
+            <optgroup label="★ HC Target Markets">
+              <option>Western Europe</option>
+              <option>Southern Europe</option>
+              <option>Asia Pacific</option>
+              <option>Middle East</option>
+            </optgroup>
+            <optgroup label="— Rest of World">
+              <option>North America</option>
+              <option>Latin America</option>
+              <option>Africa</option>
+              <option>Eastern Europe</option>
+              <option>Central Asia</option>
+            </optgroup>
+          </select>
+        </div>
+        <div>
+          <label class="f-lbl">Google star rating</label>
+          <select class="f-sel" id="fst">
+            <option value="5">5 stars</option>
+            <option value="4" selected>4 stars</option>
+            <option value="3">3 stars</option>
+            <option value="2">2 stars</option>
+          </select>
+        </div>
+      </div>
+      <div class="f-grid">
+        <div><label class="f-lbl">ADR (€)</label><input class="f-inp" id="fadr" type="number" placeholder="220"></div>
+        <div><label class="f-lbl">Room count</label><input class="f-inp" id="frms" type="number" placeholder="55"></div>
+      </div>
+      <div class="f-grid">
+        <div>
+          <label class="f-lbl">Property type</label>
+          <select class="f-sel" id="ftype"><option>Independent</option><option>Small Chain</option><option>Chain</option></select>
+        </div>
+        <div>
+          <label class="f-lbl">Existing IBE?</label>
+          <select class="f-sel" id="fibe"><option value="no">No</option><option value="yes">Yes</option></select>
+        </div>
+      </div>
+      <div class="f-grid">
+        <div><label class="f-lbl">Website / domain</label><input class="f-inp" id="fdom" placeholder="hotel.com"></div>
+        <div><label class="f-lbl">Contact name</label><input class="f-inp" id="fcon" placeholder="Jan de Vries"></div>
+      </div>
+      <div class="f-grid">
+        <div><label class="f-lbl">Contact title</label><input class="f-inp" id="frol" placeholder="Revenue Manager"></div>
+        <div><label class="f-lbl">Contact email</label><input class="f-inp" id="feml" type="email" placeholder="j.devries@hotel.com"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="tbtn tbtn-ghost" onclick="closeAdd()">Cancel</button>
+      <button class="tbtn tbtn-primary" onclick="submitAdd()">Add to pipeline</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ACTIVITY LOG MODAL ═══════════════════════════════════ -->
+<div class="mbg" id="actLogBg" onclick="maybeCloseActLog(event)">
+  <div class="modal" style="max-width:520px">
+    <div class="modal-hdr">
+      <div>
+        <div class="modal-title">My activity log</div>
+        <div class="modal-sub" id="actLogUser">—</div>
+      </div>
+      <button class="modal-x" onclick="closeActLog()">✕</button>
+    </div>
+    <div class="modal-body" id="actLogBody" style="padding:0;max-height:420px;overflow-y:auto"></div>
+    <div class="modal-foot" style="justify-content:flex-start;font-size:12px;color:var(--text-3)">
+      Activity is stored locally in this session. Persistent logging requires the backend.
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── ICP ENGINE ──────────────────────────────────────────────
+const MRR_TARGET = 1200;
+const estMRR = h => Math.round(h.rooms * h.adr * 0.003);
+
+function scoreHotel(h) {
+  const factors = [];
+  const mrr = estMRR(h);
+
+  let p, note;
+  p = mrr>=1200?30:mrr>=900?22:mrr>=600?13:4;
+  note = mrr>=1200?`Meets €${MRR_TARGET}/mo target`:`€${mrr} est. — target is €${MRR_TARGET}`;
+  factors.push({name:"MRR potential",pts:p,max:30,note});
+
+  const sm={5:[20,"Premium — ideal fit"],4:[17,"Strong fit"],3:[7,"Marginal tier"],2:[2,"Below target"]};
+  const [sp,sn]=sm[h.stars]||[2,"Unknown"];
+  factors.push({name:"Star rating",pts:sp,max:20,note:sn});
+
+  p=h.rooms>=20&&h.rooms<=60?20:h.rooms<=120?14:h.rooms<=250?5:0;
+  note=h.rooms>=20&&h.rooms<=60?"Ideal 20–60 rooms":h.rooms<=120?"Good size — may have tech team":h.rooms<=250?"Large property":"Too large — enterprise";
+  factors.push({name:"Room count",pts:p,max:20,note});
+
+  const tm={"Independent":[15,"Decision maker accessible"],"Small Chain":[10,"Manageable cycle"],"Chain":[2,"Complex procurement"]};
+  const [tp,tn]=tm[h.chainOrInd]||[2,"Unknown"];
+  factors.push({name:"Property type",pts:tp,max:15,note:tn});
+
+  const [ip,ino]=h.hasIBE?[6,"Has IBE — Convert/RateBeat angle"]:[15,"No IBE — full suite opportunity"];
+  factors.push({name:"IBE status",pts:ip,max:15,note:ino});
+
+  return {score:Math.min(100,factors.reduce((s,f)=>s+f.pts,0)),factors};
+}
+
+// ─── HELPERS ──────────────────────────────────────────────────
+const icp2col = s => s>=80?"#0FAD72":s>=65?"#F59E0B":"#EF4444";
+const mrr2col = v => v>=1200?"#0FAD72":v>=800?"#F59E0B":"#EF4444";
+
+function starsSVG(n) {
+  const star = (filled) => `<svg class="g-star${filled?'':' empty'}" viewBox="0 0 16 16"><path d="M8 1 10 6h5l-4 3 1.5 4.5L8 11 4.5 13.5 6 9 2 6h5z"/></svg>`;
+  return `<div class="g-stars">${[1,2,3,4,5].map(i=>star(i<=n)).join('')}<span class="g-star-num">${n}.0</span></div>`;
+}
+
+function badge(s) {
+  const m={New:"b-new",Reviewed:"b-reviewed",Contacted:"b-contacted",Qualified:"b-qualified",Disqualified:"b-disqualified"};
+  const lbl = s==="Qualified"?"In SFDC":s;
+  return `<span class="badge ${m[s]||'b-disqualified'}">${lbl}</span>`;
+}
+
+function sfdcUrl(h) {
+  const p = new URLSearchParams({
+    company: h.name, city: h.city,
+    email: h.email||"",
+    first_name: (h.contact||"").split(" ")[0]||"",
+    last_name:  (h.contact||"").split(" ").slice(1).join(" ")||"",
+    title: h.role||"",
+    website: h.domain?"https://"+h.domain:"",
+    leadsource: "Hotel Radar",
+    description: `ICP:${h.icp}/100 | MRR:€${h.mrrEst} | ${h.rooms}rms | ADR€${h.adr} | ${h.chainOrInd}`
+  });
+  return "https://hotelchamp.lightning.force.com/lightning/o/Lead/new?"+p;
+}
+
+// ─── DATA ─────────────────────────────────────────────────────
+const SFDC_DOMS = ["nomahouse.dk","meridian-dubai.ae"];
+const STATUSES  = ["New","Reviewed","Contacted","Qualified","Disqualified"];
+
+const TARGET_REGIONS = ["Western Europe","Southern Europe","Asia Pacific","Middle East"];
+const REST_REGIONS   = ["North America","Latin America","Africa","Eastern Europe","Central Asia"];
+
+let FREGION_GROUP = ""; // "" | "target" | "rest"
+
+function setRegionGroup(group) {
+  FREGION_GROUP = FREGION_GROUP === group ? "" : group;
+  document.getElementById('selRegion').value = ""; // clear dropdown when using sidebar
+  document.querySelectorAll('[id^="sn-r-"]').forEach(e => e.classList.remove('on'));
+  if (FREGION_GROUP) document.getElementById('sn-r-'+group)?.classList.add('on');
+  render();
+}
+
+// ─── HUNTER API CONFIG ────────────────────────────────────────
+// Paste your Hunter.io API key here (free at hunter.io)
+// Free: 25 searches/mo · Starter €34/mo: 500 searches
+const HUNTER_API_KEY = ""; // ← e.g. "abc123def456..."
+
+const TARGET_TITLES = [
+  "revenue manager","commercial manager","commercial director",
+  "e-commerce manager","digital marketing manager","marketing manager",
+  "director of revenue","head of revenue","reservations manager",
+  "general manager","owner"
+];
+
+function titleScore(title) {
+  if (!title) return 99;
+  const t = title.toLowerCase();
+  const idx = TARGET_TITLES.findIndex(tt => t.includes(tt.split(" ")[0]));
+  return idx === -1 ? 50 : idx;
+}
+
+async function autoEnrich(idx) {
+  const h = hotels[idx];
+  if (!h.domain || h.domain === "—") return;
+  hotels[idx].enrichStatus = "loading";
+  render(); if(CURIDX===idx) updateEnrichSection(idx);
+
+  if (!HUNTER_API_KEY) {
+    // Demo mode — realistic mock
+    await new Promise(r => setTimeout(r, 800 + Math.random()*700));
+    const noResult = h.rooms > 200 || h.chainOrInd === "Chain";
+    if (noResult) {
+      hotels[idx].enrichStatus = "not_found";
+      hotels[idx].enrichCandidates = [];
+    } else {
+      const names = [["Sophie","Laurent","Revenue Manager",91],["Thomas","Weber","Commercial Manager",78],["Maria","Santos","Marketing Manager",65]];
+      const pick = names[Math.floor(Math.random()*2)];
+      hotels[idx].contact = `${pick[0]} ${pick[1]}`;
+      hotels[idx].role    = pick[2];
+      hotels[idx].email   = `${pick[0][0].toLowerCase()}.${pick[1].toLowerCase()}@${h.domain}`;
+      hotels[idx].enrichStatus = "found";
+      hotels[idx].enrichConfidence = pick[3];
+      hotels[idx].enrichCandidates = names.map((n,i)=>({first:n[0],last:n[1],title:n[2],confidence:n[3],email:`${n[0][0].toLowerCase()}.${n[1].toLowerCase()}@${h.domain}`}));
+    }
+    render(); if(CURIDX===idx) openPan(idx);
+    return;
+  }
+
+  try {
+    const res = await fetch(`https://api.hunter.io/v2/domain-search?domain=${h.domain}&api_key=${HUNTER_API_KEY}&limit=10`);
+    const data = await res.json();
+    const emails = (data?.data?.emails || []).filter(e => e.value && e.first_name);
+    if (emails.length === 0) {
+      hotels[idx].enrichStatus = "not_found";
+      hotels[idx].enrichCandidates = [];
+    } else {
+      const scored = emails.map(e => ({
+        first:e.first_name||"", last:e.last_name||"",
+        email:e.value, title:e.position||"",
+        confidence:e.confidence||0, titleScore:titleScore(e.position||"")
+      })).sort((a,b)=>a.titleScore-b.titleScore||b.confidence-a.confidence);
+      const best = scored[0];
+      hotels[idx].contact = `${best.first} ${best.last}`.trim();
+      hotels[idx].role    = best.title||"—";
+      hotels[idx].email   = best.email;
+      hotels[idx].enrichStatus = "found";
+      hotels[idx].enrichConfidence = best.confidence;
+      hotels[idx].enrichCandidates = scored.slice(0,5);
+    }
+  } catch(e) { hotels[idx].enrichStatus = "error"; }
+  render(); if(CURIDX===idx) openPan(idx);
+}
+
+function updateEnrichSection(idx) {
+  const el = document.getElementById("enrich-section-"+idx);
+  if (el) el.innerHTML = enrichSectionHTML(idx);
+}
+
+function enrichSectionHTML(idx) {
+  const h = hotels[idx];
+  const st = h.enrichStatus;
+  if (st === "loading") return `<div style="display:flex;align-items:center;gap:10px;padding:12px 0;color:var(--text-3);font-size:13px"><div class="spin"></div>Finding best contact via Hunter.io…</div>`;
+  if (st === "not_found") return `
+    <div style="background:var(--warm-card);border:1.5px solid var(--warm-border);border-radius:var(--r-md);padding:13px 15px;margin-bottom:8px">
+      <div style="font-size:13px;font-weight:600;color:var(--text-2);margin-bottom:4px">No contact found automatically</div>
+      <div style="font-size:12px;color:var(--text-3);margin-bottom:10px">Hunter.io found no matching contacts for <em>${h.domain}</em>. This happens for very small properties or private domains.</div>
+      <button class="tbtn tbtn-ghost" style="font-size:12px;padding:6px 13px" onclick="autoEnrich(${idx})">↻ Try again</button>
+    </div>
+    <details style="margin-top:4px">
+      <summary style="font-size:12px;color:var(--text-3);cursor:pointer;padding:4px 0;user-select:none;list-style:none">▸ Enter contact manually</summary>
+      <div style="margin-top:8px">${manualEnrichHTML(idx)}</div>
+    </details>`;
+  if (st === "error") return `<div style="font-size:13px;color:var(--red);padding:8px 0">Enrichment failed — check your API key or try again.</div><button class="tbtn tbtn-ghost" style="font-size:12px;padding:6px 13px;margin-top:6px" onclick="autoEnrich(${idx})">Retry</button>`;
+  if (st === "found" || st === "saved") {
+    const confirmed = st === "saved";
+    const candidates = (h.enrichCandidates||[]).slice(0,5);
+    const altRows = candidates.length > 1 ? candidates.slice(1).map((c,i)=>`
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid var(--warm-border);font-size:12px">
+        <div><span style="font-weight:600;color:var(--text-1)">${c.first} ${c.last}</span> <span style="color:var(--text-3)">${c.title||"Unknown title"}</span></div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="color:var(--text-3);white-space:nowrap">${c.confidence}% conf.</span>
+          <button class="r-btn teal" style="font-size:11px;padding:3px 8px" onclick="pickCandidate(${idx},${i+1})">Use this</button>
+        </div>
+      </div>`).join("") : "";
+    return `
+      <div style="background:${confirmed?"#F0FDF9":"var(--warm-card)"};border:1.5px solid ${confirmed?"#A7F3D0":"var(--warm-border)"};border-radius:var(--r-md);padding:13px 15px;margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:14px;font-weight:700;color:var(--text-1)">${h.contact}</span>
+            <span style="background:#F0FDF9;color:#065F46;border:1px solid #A7F3D0;font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;white-space:nowrap">${confirmed ? "✓ Saved" : (h.enrichConfidence||"?") + "% conf."}</span>
+          </div>
+          <button class="r-btn" style="font-size:11px;padding:3px 8px;flex-shrink:0" onclick="autoEnrich(${idx})">↻ Re-run</button>
+        </div>
+        <div style="font-size:12px;color:var(--text-2);margin-bottom:2px">${h.role}</div>
+        <div style="font-size:12px;color:var(--blue);word-break:break-all">${h.email}</div>
+        <div style="font-size:10px;color:var(--text-3);margin-top:4px">via Hunter.io</div>
+        ${altRows ? `<div style="margin-top:10px"><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-3);margin-bottom:4px">Other contacts found</div>${altRows}</div>` : ""}
+      </div>
+      <details style="margin-top:4px">
+        <summary style="font-size:12px;color:var(--text-3);cursor:pointer;padding:4px 0;user-select:none;list-style:none">
+          ▸ Edit contact manually
+        </summary>
+        <div style="margin-top:8px">${manualEnrichHTML(idx, true)}</div>
+      </details>`;
+  }
+  // Not yet enriched — trigger automatically and show spinner
+  setTimeout(() => autoEnrich(idx), 50);
+  return `<div style="display:flex;align-items:center;gap:10px;padding:12px 0;color:var(--text-3);font-size:13px"><div class="spin"></div>Finding best contact via Hunter.io…</div>`;
+}
+
+function manualEnrichHTML(idx, isOverride=false) {
+  const h = hotels[idx];
+  return `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+      <div><label style="font-size:11px;font-weight:600;color:var(--text-3);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.06em">Name</label>
+      <input id="upd-contact" style="width:100%;border:1.5px solid var(--warm-border);border-radius:var(--r-md);padding:7px 10px;font-family:Figtree,sans-serif;font-size:13px;background:white;outline:none;color:var(--text-1)" value="${h.contact==="—"?"":h.contact}" placeholder="Jan de Vries"></div>
+      <div><label style="font-size:11px;font-weight:600;color:var(--text-3);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.06em">Title</label>
+      <input id="upd-role" style="width:100%;border:1.5px solid var(--warm-border);border-radius:var(--r-md);padding:7px 10px;font-family:Figtree,sans-serif;font-size:13px;background:white;outline:none;color:var(--text-1)" value="${h.role==="—"?"":h.role}" placeholder="Revenue Manager"></div>
+    </div>
+    <div style="margin-bottom:10px"><label style="font-size:11px;font-weight:600;color:var(--text-3);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.06em">Email</label>
+    <input id="upd-email" style="width:100%;border:1.5px solid var(--warm-border);border-radius:var(--r-md);padding:7px 10px;font-family:Figtree,sans-serif;font-size:13px;background:white;outline:none;color:var(--text-1)" value="${h.email==="—"?"":h.email}" placeholder="jan@hotel.com" type="email"></div>
+    <button class="tbtn tbtn-primary" style="font-size:13px;padding:8px 16px" onclick="saveContact(${idx})">${isOverride ? "Override contact" : "Save contact"}</button>`;
+}
+
+function pickCandidate(idx, candidateIdx) {
+  const c = hotels[idx].enrichCandidates[candidateIdx];
+  if (!c) return;
+  hotels[idx].contact = `${c.first} ${c.last}`.trim();
+  hotels[idx].role    = c.title||"—";
+  hotels[idx].email   = c.email;
+  hotels[idx].enrichConfidence = c.confidence;
+  // Move picked to front of candidates
+  const cands = hotels[idx].enrichCandidates;
+  cands.splice(candidateIdx, 1);
+  cands.unshift(c);
+  hotels[idx].enrichStatus = "saved";
+  render(); openPan(idx); toast("Contact updated ✓");
+}
+
+async function enrichAll() {
+  const toEnrich = hotels.filter(h =>
+    (!h.enrichStatus || h.enrichStatus === "error") &&
+    (h.contact === "—" || !h.contact) &&
+    h.domain && h.domain !== "—"
+  );
+  if (toEnrich.length === 0) { toast("All hotels already enriched ✓"); return; }
+  toast(`Enriching ${toEnrich.length} hotels…`);
+  for (const h of toEnrich) {
+    await autoEnrich(h._i);
+    await new Promise(r => setTimeout(r, 250));
+  }
+  toast("Enrichment complete ✓");
+}
+
+const raw = [
+  {name:"Villa Rosso Firenze",     city:"Florence",  country:"Italy",        region:"Southern Europe",stars:4,adr:245,rooms:38, hasIBE:false,chainOrInd:"Independent",contact:"Sofia Ricci",       role:"Revenue Manager",    email:"s.ricci@villarosso.it",          domain:"villarosso.it",         status:"New",         added:"Apr 12",note:""},
+  {name:"Hotel Maas Rotterdam",    city:"Rotterdam", country:"Netherlands",  region:"Western Europe", stars:4,adr:189,rooms:62, hasIBE:false,chainOrInd:"Independent",contact:"Lars van Dijk",     role:"Commercial Manager", email:"l.vandijk@hotelmaas.nl",          domain:"hotelmaas.nl",          status:"New",         added:"Apr 13",note:""},
+  {name:"Noma House Copenhagen",   city:"Copenhagen",country:"Denmark",      region:"Western Europe", stars:4,adr:230,rooms:41, hasIBE:false,chainOrInd:"Independent",contact:"Anders Møller",     role:"Revenue Manager",    email:"a.moller@nomahouse.dk",           domain:"nomahouse.dk",          status:"Qualified",   added:"Apr 6", note:"Warm intro from HTR Amsterdam"},
+  {name:"The Clover Edinburgh",    city:"Edinburgh", country:"UK",           region:"Western Europe", stars:4,adr:210,rooms:45, hasIBE:false,chainOrInd:"Independent",contact:"Fiona Campbell",    role:"Marketing Manager",  email:"fiona@theclover.co.uk",           domain:"theclover.co.uk",       status:"Contacted",   added:"Apr 10",note:""},
+  {name:"Masseria di Pietra",      city:"Puglia",    country:"Italy",        region:"Southern Europe",stars:5,adr:380,rooms:18, hasIBE:false,chainOrInd:"Independent",contact:"Marco Ferrantino", role:"Revenue Manager",    email:"m.ferrantino@masseriapietra.it", domain:"masseriapietra.it",     status:"New",         added:"Apr 14",note:""},
+  {name:"Gran Hotel Sevilla",      city:"Seville",   country:"Spain",        region:"Southern Europe",stars:5,adr:280,rooms:89, hasIBE:false,chainOrInd:"Small Chain", contact:"Carlos Domínguez", role:"Commercial Director",email:"c.dominguez@granhotelsevilla.es", domain:"granhotelsevilla.es",   status:"New",         added:"Apr 11",note:""},
+  {name:"Baan Sukhothai Bangkok",  city:"Bangkok",   country:"Thailand",     region:"Asia Pacific",   stars:5,adr:310,rooms:26, hasIBE:false,chainOrInd:"Independent",contact:"Piyanut Srisook",  role:"Revenue Manager",    email:"p.srisook@baansukhothai.com",    domain:"baansukhothai.com",     status:"Qualified",   added:"Apr 8", note:""},
+  {name:"Palais Lumière Lyon",     city:"Lyon",      country:"France",       region:"Western Europe", stars:4,adr:195,rooms:55, hasIBE:true, chainOrInd:"Independent",contact:"Élodie Mercier",   role:"E-Commerce Manager", email:"e.mercier@palais-lumiere.fr",     domain:"palais-lumiere.fr",     status:"Reviewed",    added:"Apr 14",note:"Siteminder — pitch Convert as upgrade"},
+  {name:"Harbour Lights Sydney",   city:"Sydney",    country:"Australia",    region:"Asia Pacific",   stars:4,adr:265,rooms:72, hasIBE:false,chainOrInd:"Independent",contact:"James Whitfield",  role:"Revenue Manager",    email:"j.whitfield@harbourlights.com.au",domain:"harbourlights.com.au",  status:"Contacted",   added:"Apr 9", note:""},
+  {name:"The Meridian Dubai",      city:"Dubai",     country:"UAE",          region:"Middle East",    stars:5,adr:420,rooms:120,hasIBE:true, chainOrInd:"Small Chain", contact:"Aisha Al-Rashid",  role:"Marketing Manager",  email:"a.alrashid@meridian-dubai.ae",   domain:"meridian-dubai.ae",     status:"Qualified",   added:"Apr 7", note:""},
+  {name:"Riad Al Andalus",         city:"Marrakech", country:"Morocco",      region:"Africa",         stars:4,adr:175,rooms:16, hasIBE:false,chainOrInd:"Independent",contact:"Youssef Benali",   role:"Owner / GM",         email:"y.benali@riadalandalus.ma",       domain:"riadalandalus.ma",      status:"Contacted",   added:"Apr 8", note:""},
+  {name:"Boulders Boutique",       city:"Cape Town", country:"South Africa", region:"Africa",         stars:4,adr:155,rooms:22, hasIBE:false,chainOrInd:"Independent",contact:"Nomvula Dlamini",  role:"Owner / GM",         email:"nomvula@bouldersboutique.co.za",  domain:"bouldersboutique.co.za",status:"New",         added:"Apr 13",note:""},
+  {name:"Chicago Riverwalk Inn",   city:"Chicago",   country:"USA",          region:"North America",  stars:3,adr:145,rooms:95, hasIBE:true, chainOrInd:"Small Chain", contact:"Brenda Torres",    role:"Marketing Manager",  email:"b.torres@riverwalkinn.com",       domain:"riverwalkinn.com",      status:"Disqualified",added:"Apr 5", note:"ADR too low, chain complexity"},
+  {name:"Mövenpick Zurich Airport",city:"Zurich",    country:"Switzerland",  region:"Western Europe", stars:4,adr:198,rooms:320,hasIBE:true, chainOrInd:"Chain",       contact:"—",               role:"—",                  email:"—",                              domain:"movenpick.com",         status:"Disqualified",added:"Apr 3", note:"Too large, enterprise chain"}
+];
+
+let hotels = raw.map((h,i)=>{
+  const {score,factors}=scoreHotel(h);
+  return {...h,icp:score,factors,mrrEst:estMRR(h),isDup:SFDC_DOMS.includes(h.domain),_i:i};
+});
+
+let SK="icp",SD=-1,FSTATUS="",FICP=0,CURIDX=null;
+let ctxEl=null;
+
+// ─── STATUS ────────────────────────────────────────────────────
+function setStatus(s) {
+  FSTATUS=s;
+  // Clear region group filter when switching status
+  FREGION_GROUP="";
+  document.querySelectorAll('[id^="sn-r-"]').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('.sb-nav').forEach(e=>e.classList.remove('on'));
+  document.getElementById(`sn-${s||'all'}`)?.classList.add('on');
+  document.querySelectorAll('.sb-stat').forEach(e=>e.classList.remove('on'));
+  if(!s) document.getElementById('sc-all')?.classList.add('on');
+  render();
+}
+
+function setIcp(v) {
+  FICP=FICP===v?0:v;
+  document.getElementById('sc-strong')?.classList.toggle('on',FICP===80);
+  document.getElementById('sc-mod')?.classList.toggle('on',FICP===65);
+  render();
+}
+
+function setHotelStatus(idx,s) {
+  hotels[idx].status=s;
+  logActivity(`Status → ${s}`, hotels[idx].name);
+  render();
+  if(CURIDX===idx) openPan(idx);
+  toast(`Status set to: ${s}`);
+}
+
+// ─── SORT / FILTER ──────────────────────────────────────────────
+function sort(k) {
+  if(SK===k) SD*=-1; else{SK=k;SD=-1;}
+  document.querySelectorAll('th').forEach(t=>t.classList.remove('on'));
+  document.getElementById('th-'+k)?.classList.add('on');
+  render();
+}
+
+function getFiltered() {
+  const q=(document.getElementById('srchQ').value||'').toLowerCase();
+  const reg=document.getElementById('selRegion').value;
+  const dup=document.getElementById('selDup').value;
+  return hotels.filter(h=>
+    (!q||[h.name,h.city,h.country,h.contact].some(v=>v.toLowerCase().includes(q)))&&
+    (!reg||h.region===reg)&&
+    (!FREGION_GROUP||( FREGION_GROUP==='target'?TARGET_REGIONS:REST_REGIONS ).includes(h.region))&&
+    (!FSTATUS||h.status===FSTATUS)&&
+    h.icp>=FICP&&
+    (!dup||(dup==='dup')===h.isDup)
+  ).sort((a,b)=>{
+    const av=a[SK]??"",bv=b[SK]??"";
+    return av<bv?SD:av>bv?-SD:0;
+  });
+}
+
+// ─── RENDER ─────────────────────────────────────────────────────
+function render() {
+  const rows=getFiltered();
+  document.getElementById('tbody').innerHTML=rows.map(h=>`
+    <tr onclick="openPan(${h._i})" class="${CURIDX===h._i?'row-lit':''}">
+      <td>
+        <div class="c-name">${h.name}</div>
+        <div class="c-sub" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <span>${h.added} · ${h.rooms} rooms</span>${h.isDup?'<span class="dup-tag">In SFDC</span>':''}
+        </div>
+        <div class="enrich-btns" style="margin-top:5px">
+          ${h.enrichStatus==='loading'
+            ? '<span class="enrich-status es-loading"><span class="spin" style="width:10px;height:10px;border-width:1.5px"></span>Finding contact…</span>'
+            : h.enrichStatus==='found'
+            ? '<span class="enrich-status es-found">✓ Contact found · '+h.enrichConfidence+'%</span>'
+            : h.enrichStatus==='not_found'
+            ? '<span class="enrich-status es-missing">No contact found</span>'
+            : h.enrichStatus==='error'
+            ? '<span class="enrich-status es-error">Enrichment error</span>'
+            : '<span class="enrich-status es-loading"><span class="spin" style="width:10px;height:10px;border-width:1.5px"></span>Finding contact…</span>'
+          }
+        </div>
+      </td>
+      <td>
+        <div class="c-name">${h.country}</div>
+        <div class="c-sub">${h.city}</div>
+      </td>
+      <td style="font-size:13px;color:var(--text-2)">${h.region}</td>
+      <td>${starsSVG(h.stars)}</td>
+      <td style="font-size:15px;font-weight:700">€${h.adr}</td>
+      <td><span class="mrr-val" style="color:${mrr2col(h.mrrEst)}">€${h.mrrEst}</span></td>
+      <td>
+        <div class="icp-wrap">
+          <div class="icp-track"><div class="icp-bar" style="width:${h.icp}%;background:${icp2col(h.icp)}"></div></div>
+          <span class="icp-val" style="color:${icp2col(h.icp)}">${h.icp}</span>
+        </div>
+      </td>
+      <td>${badge(h.status)}</td>
+      <td onclick="event.stopPropagation()">
+        <div class="r-acts">
+          <button class="r-btn" onclick="showCtx(event,${h._i})">Status ▾</button>
+          <button class="r-btn teal" onclick="doSFDC(${h._i})">→ SFDC</button>
+          <button class="r-btn red" onclick="setHotelStatus(${h._i},'Disqualified')">✕</button>
+        </div>
+      </td>
+    </tr>`).join('');
+
+  // Counts
+  const cnt={};
+  STATUSES.forEach(s=>cnt[s]=0);
+  hotels.forEach(h=>cnt[h.status]=(cnt[h.status]||0)+1);
+  document.getElementById('cnt-all').textContent=hotels.length;
+  document.getElementById('snc-all').textContent=hotels.length;
+  document.getElementById('cnt-strong').textContent=hotels.filter(h=>h.icp>=80&&h.status!=='Disqualified').length;
+  document.getElementById('cnt-mod').textContent=hotels.filter(h=>h.icp>=65&&h.icp<80&&h.status!=='Disqualified').length;
+  STATUSES.forEach(s=>{
+    const el=document.getElementById('snc-'+s); if(el) el.textContent=cnt[s]||0;
+  });
+  document.getElementById('foot-count').textContent=`${rows.length} of ${hotels.length} hotels`;
+
+  // Region group counts
+  const tCount = hotels.filter(h=>TARGET_REGIONS.includes(h.region)&&h.status!=='Disqualified').length;
+  const rCount = hotels.filter(h=>REST_REGIONS.includes(h.region)&&h.status!=='Disqualified').length;
+  const snrT = document.getElementById('snc-r-target'); if(snrT) snrT.textContent=tCount;
+  const snrR = document.getElementById('snc-r-rest'); if(snrR) snrR.textContent=rCount;
+}
+
+// ─── CONTEXT MENU ───────────────────────────────────────────────
+function showCtx(e,idx) {
+  e.stopPropagation();
+  if(ctxEl){ctxEl.remove();ctxEl=null;}
+  const h=hotels[idx];
+  const m=document.createElement('div');
+  m.className='ctx-menu';
+  m.innerHTML=STATUSES.map(s=>`<div class="ctx-item${s===h.status?' active':''}" onclick="setHotelStatus(${idx},'${s}');closeCtx()">${s==='Qualified'?'In SFDC — Qualified':s}</div>`).join('');
+  const r=e.target.getBoundingClientRect();
+  m.style.left=r.left+'px'; m.style.top=(r.bottom+4)+'px';
+  document.body.appendChild(m); ctxEl=m;
+  setTimeout(()=>document.addEventListener('click',closeCtx,{once:true}),0);
+}
+function closeCtx(){if(ctxEl){ctxEl.remove();ctxEl=null;}}
+
+// ─── PANEL ──────────────────────────────────────────────────────
+function openPan(idx) {
+  CURIDX=idx;
+  const h=hotels[idx];
+  document.getElementById('panTitle').textContent=h.name;
+  document.getElementById('panSub').textContent=`${h.country}, ${h.city} · ${h.stars}★ · ${h.rooms} rooms · Added ${h.added}`;
+
+  const dupHTML=h.isDup?`<div class="dup-warn">
+    <div style="font-size:18px;flex-shrink:0">⚠️</div>
+    <div class="dup-warn-body"><b>Possible duplicate in Salesforce</b>Domain <em>${h.domain}</em> already exists. Check before pushing.</div>
+  </div>`:"";
+
+  const mrrOK=h.mrrEst>=1200;
+  const breakdown=h.factors.map(f=>{
+    const pct=Math.round(f.pts/f.max*100);
+    const col=pct>=75?"#0FAD72":pct>=40?"#F59E0B":"#EF4444";
+    return `<div class="score-row">
+      <div class="score-top"><span class="score-fname">${f.name}</span><span class="score-fpts" style="color:${col}">${f.pts}/${f.max}</span></div>
+      <div class="score-track"><div class="score-fill" style="width:${pct}%;background:${col}"></div></div>
+      <div class="score-note">${f.note}</div>
+    </div>`;
+  }).join('');
+
+  const url=sfdcUrl(h);
+  const chips=STATUSES.map(s=>`<button class="schip${s===h.status?' active':''}" onclick="setHotelStatus(${idx},'${s}')">${s==='Qualified'?'In SFDC':s}</button>`).join('');
+
+  document.getElementById('panBody').innerHTML=`
+    ${dupHTML}
+    <div class="sec-lbl">MRR estimate</div>
+    <div class="mrr-card ${mrrOK?'ok':'low'}">
+      <div class="mrr-card-row"><span class="mrr-card-lbl">Estimated monthly value</span><span class="mrr-card-num">€${h.mrrEst}</span></div>
+      <div class="mrr-card-note">${mrrOK?`Meets the €${MRR_TARGET}/mo target`:`€${MRR_TARGET-h.mrrEst} below target`} · ${h.rooms} rooms × €${h.adr} ADR</div>
+    </div>
+
+    <div class="sec-lbl">ICP score breakdown</div>
+    <div class="score-card">
+      <div class="score-hdr">
+        <span class="score-hdr-lbl">Overall ICP score</span>
+        <span class="score-hdr-num" style="color:${icp2col(h.icp)}">${h.icp}<span style="font-size:15px;color:var(--text-3)"> / 100</span></span>
+      </div>
+      ${breakdown}
+    </div>
+
+    <div class="sec-lbl">Hotel details</div>
+    <div class="d-row"><span class="d-k">Country</span><span class="d-v">${h.country}</span></div>
+    <div class="d-row"><span class="d-k">City</span><span class="d-v">${h.city}</span></div>
+    <div class="d-row"><span class="d-k">Type</span><span class="d-v">${h.chainOrInd}</span></div>
+    <div class="d-row"><span class="d-k">Existing IBE</span><span class="d-v ${h.hasIBE?'amber':'teal'}">${h.hasIBE?"Yes — Convert/RateBeat angle":"No — full suite opportunity"}</span></div>
+    <div class="d-row"><span class="d-k">Domain</span><span class="d-v blue">${h.domain}</span></div>
+
+    <div class="sec-lbl">Key contact</div>
+    <div class="d-row"><span class="d-k">Name</span><span class="d-v">${h.contact}</span></div>
+    <div class="d-row"><span class="d-k">Title</span><span class="d-v">${h.role}</span></div>
+    <div class="d-row"><span class="d-k">Email</span><span class="d-v blue">${h.email}</span></div>
+
+    <div class="sec-lbl" style="display:flex;justify-content:space-between;align-items:center">
+      Contact enrichment
+      <button class="r-btn teal" style="font-size:11px;padding:3px 9px;text-transform:none;letter-spacing:0" onclick="autoEnrich(${idx})">↻ Re-run</button>
+    </div>
+    <div id="enrich-section-${idx}">${enrichSectionHTML(idx)}</div>
+
+    <div class="sec-lbl">Salesforce — no API needed</div>
+    <div class="sfdc-card">
+      <h4>Pre-filled lead URL</h4>
+      <p>Clicking the button below opens a New Lead in Salesforce with all fields pre-populated. The BDR just hits Save — no manual typing, no API required.</p>
+      <code class="sfdc-url">${url.substring(0,110)}…</code>
+      <button class="tbtn tbtn-primary" style="width:100%;justify-content:center;font-size:14px;padding:10px" onclick="doSFDC(${idx})">Open pre-filled lead in Salesforce →</button>
+    </div>
+
+    <div class="sec-lbl">Change status</div>
+    <div class="status-chips">${chips}</div>
+
+    <div class="sec-lbl" style="margin-top:18px">BDR note</div>
+    <textarea class="bdr-ta" id="bdrTA" placeholder="Add context, observations, or reason for decision…">${h.note}</textarea>
+    <div style="margin-top:7px;text-align:right">
+      <button class="tbtn tbtn-ghost" style="font-size:13px;padding:7px 15px" onclick="saveNote(${idx})">Save note</button>
+    </div>
+  `;
+
+  document.getElementById('panFoot').innerHTML=`
+    <button class="pfbtn pfbtn-amber pan-foot" style="flex:1;display:flex;align-items:center;justify-content:center;padding:9px 12px;font-size:13px" onclick="setHotelStatus(${idx},'Reviewed')">Mark reviewed</button>
+    <button class="pfbtn pfbtn-navy pan-foot" style="flex:1;display:flex;align-items:center;justify-content:center;padding:9px 12px;font-size:13px" onclick="doSFDC(${idx})">→ Open in SFDC</button>
+    <button class="pfbtn pfbtn-red pan-foot" style="flex:1;display:flex;align-items:center;justify-content:center;padding:9px 12px;font-size:13px" onclick="setHotelStatus(${idx},'Disqualified')">Disqualify</button>
+  `;
+
+  document.getElementById('ov').classList.add('open');
+  document.getElementById('pan').classList.add('open');
+  render();
+}
+
+function closePan() {
+  document.getElementById('ov').classList.remove('open');
+  document.getElementById('pan').classList.remove('open');
+  CURIDX=null; render();
+}
+
+function saveNote(idx) {
+  const v=document.getElementById('bdrTA')?.value;
+  if(v!==undefined) hotels[idx].note=v;
+  toast("Note saved ✓");
+}
+
+function saveContact(idx) {
+  const contact = document.getElementById('upd-contact')?.value.trim();
+  const role    = document.getElementById('upd-role')?.value.trim();
+  const email   = document.getElementById('upd-email')?.value.trim();
+  if (contact) hotels[idx].contact = contact;
+  if (role)    hotels[idx].role    = role;
+  if (email)   hotels[idx].email   = email;
+  hotels[idx].enrichStatus = "saved";
+  render();
+  // Refresh just the enrich section in the panel without closing it
+  const el = document.getElementById("enrich-section-"+idx);
+  if (el) el.innerHTML = enrichSectionHTML(idx);
+  toast("Contact saved ✓");
+}
+
+function doSFDC(idx) {
+  if(hotels[idx].isDup){toast("⚠ Domain in SFDC — check for duplicates first");return;}
+  hotels[idx].status="Qualified";
+  logActivity('Pushed to Salesforce', hotels[idx].name);
+  window.open(sfdcUrl(hotels[idx]),"_blank");
+  closePan(); render(); toast("Opening Salesforce…");
+}
+
+// ─── ADD MODAL ──────────────────────────────────────────────────
+function openAdd() { document.getElementById('addBg').classList.add('open'); }
+function closeAdd(){ document.getElementById('addBg').classList.remove('open'); }
+function maybeCloseAdd(e){ if(e.target===document.getElementById('addBg')) closeAdd(); }
+
+function submitAdd() {
+  const name=document.getElementById('fn').value.trim();
+  const city=document.getElementById('fc').value.trim();
+  const country=document.getElementById('fco').value.trim();
+  if(!name||!city||!country){toast("Hotel name, city and country required");return;}
+  const h={
+    name,city,country,
+    region:document.getElementById('freg').value,
+    stars:parseInt(document.getElementById('fst').value)||4,
+    adr:parseInt(document.getElementById('fadr').value)||0,
+    rooms:parseInt(document.getElementById('frms').value)||0,
+    hasIBE:document.getElementById('fibe').value==='yes',
+    chainOrInd:document.getElementById('ftype').value,
+    contact:document.getElementById('fcon').value.trim()||'—',
+    role:document.getElementById('frol').value.trim()||'—',
+    email:document.getElementById('feml').value.trim()||'—',
+    domain:document.getElementById('fdom').value.trim()||'—',
+    status:'New',
+    added:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'}),
+    note:''
+  };
+  const {score,factors}=scoreHotel(h);
+  h.icp=score; h.factors=factors; h.mrrEst=estMRR(h);
+  h.isDup=SFDC_DOMS.includes(h.domain); h._i=hotels.length;
+  hotels.push(h);
+  ['fn','fc','fco','fadr','frms','fdom','fcon','frol','feml'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  closeAdd(); render(); toast(`${name} added ✓`);
+  logActivity('Added hotel', name);
+  autoEnrich(h._i);
+}
+
+// ─── EXPORT ─────────────────────────────────────────────────────
+function exportCSV() {
+  const rows=getFiltered();
+  const hdr="Hotel Name,City,Country,Region,Stars,ADR (€),Rooms,Est MRR (€),ICP Score,Has IBE,Property Type,Contact,Title,Email,Domain,Duplicate,Status,Added,Note\n";
+  const body=rows.map(h=>[`"${h.name}"`,`"${h.city}"`,`"${h.country}"`,`"${h.region}"`,h.stars,h.adr,h.rooms,h.mrrEst,h.icp,h.hasIBE?'Yes':'No',`"${h.chainOrInd}"`,`"${h.contact}"`,`"${h.role}"`,`"${h.email}"`,`"${h.domain}"`,h.isDup?'Possible dup':'Clean',`"${h.status}"`,`"${h.added}"`,`"${h.note}"`].join(",")).join("\n");
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([hdr+body],{type:'text/csv'}));
+  a.download=`hotel_radar_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click(); toast("CSV exported ✓");
+}
+
+// ─── TOAST ──────────────────────────────────────────────────────
+function toast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+// ─── AUTH ────────────────────────────────────────────────────────
+const USERS = [
+  { id:"matt",   name:"Matt Hallmann",  short:"Matt H.",  initials:"MH", role:"VP Growth",           email:"matt@hotelchamp.com",    color:"#0FAD72" },
+  { id:"tj",     name:"TJ Eriksson",    short:"TJ",       initials:"TJ", role:"BDR",                 email:"tj@hotelchamp.com",      color:"#3B82F6" },
+  { id:"amber",  name:"Amber Visser",   short:"Amber V.", initials:"AV", role:"BDR",                 email:"amber@hotelchamp.com",   color:"#F59E0B" },
+  { id:"sjoerd", name:"Sjoerd Kruijff", short:"Sjoerd",   initials:"SK", role:"Chief Commercial Officer", email:"sjoerd@hotelchamp.com",  color:"#8B5CF6" },
+];
+
+let CURRENT_USER = null;
+let ACTIVITY_LOG = []; // { ts, userId, userName, action, hotelName }
+
+function logActivity(action, hotelName) {
+  if (!CURRENT_USER) return;
+  ACTIVITY_LOG.unshift({
+    ts: new Date(),
+    userId: CURRENT_USER.id,
+    userName: CURRENT_USER.name,
+    action,
+    hotelName
+  });
+}
+
+function initLogin() {
+  const saved = sessionStorage.getItem('hr_user');
+  if (saved) {
+    const u = USERS.find(u => u.id === saved);
+    if (u) { loginAs(u); return; }
+  }
+  // Build login screen
+  document.getElementById('loginUsers').innerHTML = USERS.map(u => `
+    <button class="login-user-btn" onclick="loginAs(USERS.find(u=>u.id==='${u.id}'))">
+      <div class="lub-avatar" style="background:${u.color}">${u.initials}</div>
+      <div>
+        <span class="lub-name">${u.name}</span>
+        <span class="lub-role">${u.role}</span>
+      </div>
+    </button>`).join('');
+  document.getElementById('loginScreen').style.display = 'flex';
+}
+
+function loginAs(u) {
+  CURRENT_USER = u;
+  sessionStorage.setItem('hr_user', u.id);
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('topbarAvatar').textContent = u.initials;
+  document.getElementById('topbarAvatar').style.background = u.color;
+  document.getElementById('topbarName').textContent = u.short;
+  document.getElementById('ddName').textContent = u.name;
+  document.getElementById('ddRole').textContent = u.role;
+  document.getElementById('ddEmail').textContent = u.email;
+  logActivity('Signed in', '');
+}
+
+function signOut() {
+  sessionStorage.removeItem('hr_user');
+  CURRENT_USER = null;
+  document.getElementById('userDropdown').classList.remove('open');
+  document.getElementById('loginScreen').style.display = 'flex';
+}
+
+function switchUser() {
+  sessionStorage.removeItem('hr_user');
+  CURRENT_USER = null;
+  document.getElementById('userDropdown').classList.remove('open');
+  document.getElementById('loginScreen').style.display = 'flex';
+}
+
+function toggleUserMenu() {
+  document.getElementById('userDropdown').classList.toggle('open');
+}
+
+// Close user dropdown when clicking outside
+document.addEventListener('click', (e) => {
+  const chip = document.getElementById('userChip');
+  if (chip && !chip.contains(e.target)) {
+    document.getElementById('userDropdown')?.classList.remove('open');
+  }
+});
+
+function showActivityLog() {
+  document.getElementById('userDropdown').classList.remove('open');
+  document.getElementById('actLogUser').textContent = CURRENT_USER?.name + ' · ' + CURRENT_USER?.role;
+  const body = document.getElementById('actLogBody');
+  if (ACTIVITY_LOG.length === 0) {
+    body.innerHTML = '<div style="padding:24px;text-align:center;color:var(--text-3);font-size:13px">No activity yet this session.</div>';
+  } else {
+    body.innerHTML = ACTIVITY_LOG.map((e,i) => `
+      <div style="display:flex;gap:12px;align-items:flex-start;padding:12px 20px;border-bottom:1px solid var(--warm-border);${i===0?'':''}">
+        <div style="width:6px;height:6px;border-radius:50%;background:${CURRENT_USER?.color||'var(--teal-dark)'};flex-shrink:0;margin-top:5px"></div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13px;font-weight:500;color:var(--text-1)">${e.action}${e.hotelName?' — <span style="color:var(--text-2)">'+e.hotelName+'</span>':''}</div>
+          <div style="font-size:11px;color:var(--text-3);margin-top:2px">${e.ts.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})} · ${e.ts.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</div>
+        </div>
+      </div>`).join('');
+  }
+  document.getElementById('actLogBg').classList.add('open');
+}
+
+function closeActLog() { document.getElementById('actLogBg').classList.remove('open'); }
+function maybeCloseActLog(e) { if(e.target===document.getElementById('actLogBg')) closeActLog(); }
+
+// ─── INIT ────────────────────────────────────────────────────────
+sort('icp');
+document.getElementById('th-icp').classList.add('on');
+initLogin();
+
+// Auto-enrich all hotels on load — no manual trigger needed
+// Runs silently in background, staggered to avoid rate limits
+(async () => {
+  const toEnrich = hotels.filter(h =>
+    (!h.enrichStatus || h.enrichStatus === 'error') &&
+    h.domain && h.domain !== '—'
+  );
+  for (let i = 0; i < toEnrich.length; i++) {
+    await autoEnrich(toEnrich[i]._i);
+    if (i < toEnrich.length - 1) await new Promise(r => setTimeout(r, 200));
+  }
+})();
+</script>
+</body>
+</html>
